@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# scripts used for testing/rough work
+test.m
+main.ipynb
