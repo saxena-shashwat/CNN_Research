@@ -38,19 +38,25 @@ def conv(i, k):
     y = numpy.fft.ifft2(Yw)
     return numpy.real(y)
 
+class layerT1:
+    def __init__(self, kernel, stride = 1, padding="same"):
+        self.kernel = kernel
+        self.stride = stride
+        self.padding = padding
+
+    def forward(self, input):
+        y = conv(input, self.kernel)
+        return y
+
+    """
+    __init__() initialises the layer's parameters.
+    self.kernel stores the filter weights.
+    self.stride determines how many pixels the kernel moves per step.
+    self.padding determines how the image boundaries are handled.
+    forward() accepts the input and returns the transformed feature map.
+    """
 
 
 trainimages = readMNISTim(pl("./data/"), "train-images.idx3-ubyte", ">IIII", numpy.uint8)
 trainlabels = readMNISTlabel(pl("./data/"), "train-labels.idx1-ubyte", ">II", numpy.uint8)
 
-kEdgeDetection = numpy.array([
-    [-1, -1, -1],
-    [-1,  8, -1],
-    [-1, -1, -1]
-])
-
-l1test = conv(trainimages[0], kEdgeDetection)
-
-pyplot.imshow(l1test, cmap="gray")
-pyplot.axis("off")
-pyplot.show()
